@@ -183,7 +183,7 @@ const cardVariants = {
 };
 
 export default function ServicesPage() {
-  const [expandedId, setExpandedId] = useState(null);
+  const [activeServiceId, setActiveServiceId] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
   const toggleExpand = (id, e) => {
@@ -191,7 +191,7 @@ export default function ServicesPage() {
       e.preventDefault();
       e.stopPropagation();
     }
-    setExpandedId((prevId) => (prevId === id ? null : id));
+    setActiveServiceId((prevId) => (prevId === id ? null : id));
   };
 
   return (
@@ -234,7 +234,7 @@ export default function ServicesPage() {
 
               <div className="mt-8 flex items-center justify-center gap-3 text-xs font-mono text-[#637083] px-4 text-center">
                 <span className="w-2 h-2 rounded-full bg-[#3478F6] animate-pulse shrink-0" />
-                <span>Click any service card or plus (+) button to expand full description</span>
+                <span>Click the plus (+) icon to expand service description</span>
               </div>
             </motion.div>
           </div>
@@ -248,30 +248,18 @@ export default function ServicesPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-50px' }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
+              className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start"
             >
               {SERVICES.map((service) => {
                 const IconComponent = service.icon;
-                const isExpanded = expandedId === service.id;
+                const isExpanded = activeServiceId === service.id;
 
                 return (
                   <motion.div
                     key={service.id}
                     variants={cardVariants}
                     id={`service-card-${service.id}`}
-                    onClick={(e) => toggleExpand(service.id, e)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleExpand(service.id, e);
-                      }
-                    }}
-                    aria-expanded={isExpanded}
-                    aria-controls={`service-desc-panel-${service.id}`}
-                    aria-label={`${service.title} - Click to ${isExpanded ? 'collapse' : 'expand'} description`}
-                    className="group cursor-pointer rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 ease-in-out select-none flex flex-col justify-between border-[1.5px] border-[#101010] w-full h-full bg-white text-[#17243A] shadow-[9px_9px_0px_#FFC928] hover:shadow-[9px_9px_0px_#101010]"
+                    className="group rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 ease-in-out select-none flex flex-col justify-between border-[1.5px] border-[#101010] w-full bg-white text-[#17243A] shadow-[9px_9px_0px_#FFC928] hover:shadow-[9px_9px_0px_#101010]"
                   >
                     <div>
                       {/* Top Header Row with Icon, Service Number & Plus Toggle Button */}
@@ -296,7 +284,7 @@ export default function ServicesPage() {
                           id={`service-toggle-btn-${service.id}`}
                           onClick={(e) => toggleExpand(service.id, e)}
                           aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${service.title} description`}
-                          aria-expanded={isExpanded}
+                          aria-expanded={isExpanded ? 'true' : 'false'}
                           className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border-[1.5px] flex items-center justify-center transition-all duration-300 shadow-2xs shrink-0 cursor-pointer ml-auto ${
                             isExpanded
                               ? 'border-[#173B73] bg-[#173B73]/10 text-[#173B73]'
@@ -324,7 +312,7 @@ export default function ServicesPage() {
                       {/* Click Indicator Prompt */}
                       <div className="mt-4 flex items-center gap-2">
                         <span className="text-xs font-heading font-semibold inline-flex items-center gap-1.5 transition-colors text-[#637083] group-hover:text-[#17243A]">
-                          <span>{isExpanded ? 'Click to collapse description' : 'Click to expand service description'}</span>
+                          <span>{isExpanded ? 'Description expanded' : 'Click (+) to view description'}</span>
                           <ArrowRight
                             className={`w-3.5 h-3.5 transition-transform duration-200 text-[#17243A] ${
                               isExpanded ? 'rotate-90' : 'rotate-0 group-hover:translate-x-1'
@@ -407,7 +395,7 @@ export default function ServicesPage() {
                       </div>
 
                       <div className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full border border-[#17243A]/15 bg-[#F3F5F8] text-[#17243A]">
-                        {isExpanded ? 'Description Active' : 'Expand'}
+                        {isExpanded ? 'Description Active' : 'Expand with (+)'}
                       </div>
                     </div>
                   </motion.div>
