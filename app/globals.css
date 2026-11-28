@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFDF8;
+  --foreground: #17243A;
+
+  /* Custom Palette Tokens */
+  --color-warm-white: #FFFDF8;
+  --color-soft-ivory: #FFF8E9;
+  --color-cloud-blue: #F1F6FF;
+  --color-pale-grey: #F3F5F8;
+
+  --color-deep-navy: #101827;
+  --color-charcoal: #171D29;
+  --color-midnight-blue: #202B3B;
+
+  --color-premium-blue: #3478F6;
+  --color-electric-sky: #63B3FF;
+  --color-warm-orange: #FF8A3D;
+  --color-golden-yellow: #FFC857;
+
+  --color-primary-text: #17243A;
+  --color-secondary-text: #637083;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-warm-white: #FFFDF8;
+  --color-soft-ivory: #FFF8E9;
+  --color-cloud-blue: #F1F6FF;
+  --color-pale-grey: #F3F5F8;
+
+  --color-deep-navy: #101827;
+  --color-charcoal: #171D29;
+  --color-midnight-blue: #202B3B;
+
+  --color-premium-blue: #3478F6;
+  --color-electric-sky: #63B3FF;
+  --color-warm-orange: #FF8A3D;
+  --color-golden-yellow: #FFC857;
+
+  --color-text-primary: #17243A;
+  --color-text-secondary: #637083;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+.font-heading {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom architectural straight-line & precision background patterns */
+.bg-grid-light {
+  background-image: 
+    linear-gradient(to right, rgba(23, 36, 58, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 36, 58, 0.04) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+.bg-grid-dark {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+.bg-dots-light {
+  background-image: radial-gradient(rgba(23, 36, 58, 0.08) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 253, 248, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-dark {
+  background: rgba(16, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
